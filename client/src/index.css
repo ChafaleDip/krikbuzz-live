@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #070b14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle broadcast card surface */
+.glass-card {
+  background: linear-gradient(180deg, rgba(17, 25, 42, 0.96) 0%, rgba(11, 17, 30, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Custom slim scrollbars */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flashWicket {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  35% {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35), 0 0 28px rgba(239, 68, 68, 0.28);
+  }
+}
+
+@keyframes flashBoundary {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  35% {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3), 0 0 28px rgba(245, 158, 11, 0.22);
+  }
+}
+
+.animate-score-pop {
+  animation: scorePop 0.35s ease-out;
+}
+.animate-slide-in {
+  animation: slideInTop 0.26s ease-out;
+}
+.animate-wicket {
+  animation: flashWicket 0.9s ease-out;
+}
+.animate-boundary {
+  animation: flashBoundary 0.8s ease-out;
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.sr-only-focusable:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: #10b981;
+  color: #052e16;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  clip: auto;
+}
