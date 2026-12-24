@@ -132,3 +132,4 @@ Three-layer defense in [`server/ai.ts`](server/ai.ts):
 2. **WebSocket fan-out CPU & egress:** Shard fans across N stateless WS gateway nodes (e.g., 10–20 nodes × 5k–10k sockets each) behind L4/L7 load balancers. Each node receives a single Redis/Kafka message per ball, pre-serializes it once, and fans out with backpressure (`bufferedAmount` drops slow sockets to reconnect via `?since=`).
 3. **Thundering herd reconnect storm (e.g., after a wicket or brief CDN blip):** Add jittered exponential backoff on the client, cache `GET /api/matches/:id/balls?since=<bucket>` at a CDN edge layer for recent sequence ranges, and separate the ball-ingest pipeline from the fan-out tier.
 4. **LLM API rate limits / cost:** Generate commentary **once per ball** on the ingest worker and fan out the cached text to all 100k fans. Cache common `"Ask the match"` questions by `(matchId, lastSeq, normalizedQuestion)`.
+"# krikbuzz-live" 
