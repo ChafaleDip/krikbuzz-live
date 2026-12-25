@@ -60,9 +60,19 @@ export function useMatchSocket(options: UseMatchSocketOptions) {
 
       setStatus(attempt === 0 ? 'connecting' : 'reconnecting');
 
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const configuredWs = (import.meta.env.VITE_WS_BASE ?? '').replace(/\/$/, '');
+      const configuredApi = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');
+      let wsBase: string;
+      if (configuredWs) {
+        wsBase = configuredWs;
+      } else if (configuredApi) {
+        wsBase = configuredApi.replace(/^http/i, 'ws');
+      } else {
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        wsBase = `${proto}//${window.location.host}`;
+      }
       const since = Math.max(0, lastSeqRef.current);
-      const url = `${proto}//${window.location.host}/ws?matchId=${encodeURIComponent(
+      const url = `${wsBase}/ws?matchId=${encodeURIComponent(
         matchId
       )}&since=${since}`;
 

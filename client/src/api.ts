@@ -12,6 +12,11 @@ import type {
 
 const TOKEN_KEY = 'krikbuzz_token';
 const SCORECARD_CACHE_PREFIX = 'krikbuzz_scorecard_';
+const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');
+
+export function getApiUrl(path: string): string {
+  return API_BASE ? `${API_BASE}${path}` : path;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -77,7 +82,7 @@ async function request<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(getApiUrl(path), { ...options, headers });
   const text = await res.text();
   let json: Record<string, unknown> = {};
   try {
