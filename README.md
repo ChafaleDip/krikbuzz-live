@@ -3,8 +3,8 @@
 A real-time, mobile-first cricket match centre with sub-second WebSocket fan-out, race-free sequence replay, over predictions with live leaderboard, AI-moderated fan chat, grounded AI commentary & Q&A, offline PWA scorecard, wicket push notifications, and voice "Ask the match".
 
 - **Architecture Deep Dive:** see [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Live Backend + Full-Stack URL (Submit this link):** `https://<your-render-service>.onrender.com`
-- **Optional Vercel Frontend Mirror:** configure `VITE_API_BASE=https://<your-render-service>.onrender.com` in Vercel (uses [vercel.json](vercel.json))
+- **Live Full-Stack URL (Submit this link):** https://krikbuzz-live-4xo2.onrender.com/
+- **Vercel Frontend Mirror:** https://krikbuzz-live-three-tan.vercel.app/ *(powered by Render backend via `VITE_API_BASE`, configured in [vercel.json](vercel.json))*
 
 ---
 
